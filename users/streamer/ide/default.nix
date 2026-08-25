@@ -2,7 +2,7 @@
 {
   home.packages = with pkgs; [
     jetbrains.clion
-    jetbrains.idea-oss
+    jetbrains.idea
     android-studio
     androidenv.androidPkgs.platform-tools
   ];
