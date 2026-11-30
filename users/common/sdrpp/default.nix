@@ -47,6 +47,7 @@ let
 
     patches = (prev.patches or [ ]) ++ [
       ./add-radiosonde.patch
+      ./pluto.patch
     ];
 
     postPatch = (prev.postPatch or "") + ''

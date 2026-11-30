@@ -1,0 +1,31 @@
+diff --git a/source_modules/plutosdr_source/src/main.cpp b/source_modules/plutosdr_source/src/main.cpp
+index 7a7db0c3..4f492251 100644
+--- a/source_modules/plutosdr_source/src/main.cpp
++++ b/source_modules/plutosdr_source/src/main.cpp
+@@ -135,19 +135,6 @@ private:
+             std::string desc = iio_context_info_get_description(info);
+             std::string duri = iio_context_info_get_uri(info);
+ 
+-            // If the device is not a plutosdr, don't include it
+-            bool isPluto = false;
+-            for (const auto type : deviceWhiteList) {
+-                if (desc.find(type) != std::string::npos) {
+-                    isPluto = true;
+-                    break;
+-                }
+-            }
+-            if (!isPluto) {
+-                flog::warn("Ignored IIO device: [{}] {}", duri, desc);
+-                continue;
+-            }
+-
+             // Extract the backend
+             std::string backend = "unknown";
+             std::smatch backendMatch;
+@@ -552,4 +539,4 @@ MOD_EXPORT void _DELETE_INSTANCE_(ModuleManager::Instance* instance) {
+ MOD_EXPORT void _END_() {
+     config.disableAutoSave();
+     config.save();
+-}
+\ No newline at end of file
++}
