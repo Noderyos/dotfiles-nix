@@ -3,7 +3,7 @@
  * Rofi version: 1.5.1
  **/
 * {
-    font: "Berkeley 12";
+    font: "APL386 Unicode 12";
     selected-normal-foreground:  @lightbg;
     foreground:                  #e03a3e;
     normal-foreground:           @foreground;

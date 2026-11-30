@@ -4,6 +4,7 @@
     jetbrains.clion
     jetbrains.idea
     jetbrains.rider
+    jetbrains.webstorm
     android-studio
     androidenv.androidPkgs.platform-tools
   ];

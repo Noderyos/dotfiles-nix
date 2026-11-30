@@ -1,4 +1,4 @@
-*.font: Berkeley:pixelsize=20:antialias=true:autohint=true;
+*.font: APL386 Unicode:pixelsize=20:antialias=true:autohint=true;
 
 *.foreground: #FFFFFF
 #ifdef background_opacity
