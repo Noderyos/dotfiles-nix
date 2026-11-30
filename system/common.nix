@@ -34,7 +34,23 @@
 
   i18n.defaultLocale = "en_US.UTF-8";
 
-  hardware.bluetooth.enable = true;
+  networking.firewall.enable = false;
+
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+    settings = {
+      General = {
+        ControllerMode = "dual";
+        JustWorksRepairing = "always";
+        FastConnectable = true;
+      };
+      Policy = {
+        AutoEnable = true;
+      };
+    };
+  };
+
   services.blueman.enable = true;
   services.displayManager.defaultSession = "none+i3";
   services.xserver = {
@@ -46,7 +62,18 @@
     };
   };
 
-  services.mullvad-vpn.enable = false;
+  security.pam.services = {
+    login.u2f.enable = true;
+    sudo.u2f.enable = true;
+  };
+
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    config.common.default = "*";
+  };
+
+  services.mullvad-vpn.enable = true;
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -72,6 +99,8 @@
     enable32Bit = true;
   };
 
+  users.groups.plugdev = { };
+
   users.users.noderyos = {
     isNormalUser = true;
     extraGroups = [
@@ -82,6 +111,10 @@
     shell = pkgs.zsh;
     packages = with pkgs; [ ];
   };
+
+  services.udev.extraRules = ''
+    SUBSYSTEM=="usb", MODE="0660", GROUP="plugdev"
+  '';
 
   users.users.streamer = {
     isNormalUser = true;
