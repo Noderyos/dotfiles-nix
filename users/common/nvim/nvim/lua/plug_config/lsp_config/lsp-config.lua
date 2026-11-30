@@ -20,6 +20,7 @@ vim.lsp.config.clangd = vim.tbl_deep_extend('force', vim.lsp.config.clangd or {}
     capabilities = capabilities,
 })
 vim.lsp.enable('clangd')
+vim.lsp.enable('serve_d')
 
 vim.lsp.config.pylsp = vim.tbl_deep_extend('force', vim.lsp.config.pylsp or {}, {
     settings = {

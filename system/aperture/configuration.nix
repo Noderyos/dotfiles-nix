@@ -30,6 +30,19 @@
     ";
   };
 
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      libx11
+      libxext
+      libxi
+      libxrender
+      libxtst
+      freetype
+      fontconfig
+    ];
+  };
+
   environment.systemPackages = with pkgs; [
     libimobiledevice
     ifuse
